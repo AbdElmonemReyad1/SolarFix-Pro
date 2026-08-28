@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarFix Pro - مرجع صيانة أنظمة الطاقة الشمسية المتقدم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f97316',
+                        secondary: '#0ea5e9',
+                        dark_bg: '#0f172a',
+                        dark_card: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .animate-fade { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-dark_bg text-gray-800 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <header class="bg-white dark:bg-dark_card shadow-md sticky top-0 z-50 border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-primary to-amber-500 flex items-center justify-center text-white text-2xl shadow-lg">
+                    <i class="fa-solid fa-solar-panel"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tight text-gray-900 dark:text-white">SolarFix <span class="text-primary">Pro</span></h1>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">المرجع الهندسي الشامل لصيانة العواكس (1kW - 100kW+)</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-2" id="mainNav">
+                <button onclick="switchTab('inverters')" class="nav-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all bg-primary text-white shadow-md flex items-center gap-2" data-target="tab-inverters">
+                    <i class="fa-solid fa-network-wired"></i> دليل الأجهزة العالمية
+                </button>
+                <button onclick="switchTab('boards')" class="nav-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" data-target="tab-boards">
+                    <i class="fa-solid fa-microchip"></i> اللوحات والقطع
+                </button>
+                <button onclick="switchTab('diagnostics')" class="nav-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" data-target="tab-diagnostics">
+                    <i class="fa-solid fa-stethoscope"></i> مشخص الأعطال الذكي
+                </button>
+                <button onclick="switchTab('component-search')" class="nav-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" data-target="tab-component-search">
+                    <i class="fa-solid fa-magnifying-glass"></i> بحث عن قطعة
+                </button>
+                <button onclick="switchTab('reports')" class="nav-btn px-4 py-2 rounded-lg font-semibold text-sm transition-all text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2" data-target="tab-reports">
+                    <i class="fa-solid fa-file-medical"></i> التقارير الميدانية
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform shadow-sm" aria-label="تبديل الوضع الليلي">
+                    <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline text-amber-400 text-lg"></i>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-dark_card border-t border-gray-200 dark:border-gray-700 p-4 space-y-2">
+            <button onclick="switchTab('inverters'); toggleMobileMenu();" class="w-full text-right px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-network-wired text-primary"></i> دليل الأجهزة العالمية
+            </button>
+            <button onclick="switchTab('boards'); toggleMobileMenu();" class="w-full text-right px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-microchip text-primary"></i> اللوحات والقطع
+            </button>
+            <button onclick="switchTab('diagnostics'); toggleMobileMenu();" class="w-full text-right px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-stethoscope text-primary"></i> مشخص الأعطال الذكي
+            </button>
+            <button onclick="switchTab('component-search'); toggleMobileMenu();" class="w-full text-right px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass text-primary"></i> بحث عن قطعة
+            </button>
+            <button onclick="switchTab('reports'); toggleMobileMenu();" class="w-full text-right px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-file-medical text-primary"></i> التقارير الميدانية
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- ================= TAB 1: Inverters Directory ================= -->
+        <section id="tab-inverters" class="tab-content animate-fade">
+            <div id="invertersMainView">
+                <div class="mb-8 text-center md:text-right">
+                    <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2"><i class="fa-solid fa-solar-panel text-primary mr-2 ml-2"></i>أنظمة وعواكس الطاقة الشمسية العالمية (1kW - 100kW+)</h2>
+                    <p class="text-gray-600 dark:text-gray-400">اختر العلامة التجارية العالمية لاستعراض كافة الأجيال، الموديلات، القدرات التشغيلية والمواصفات الهندسية مع صور حقيقية من مواقع التركيب.</p>
+                </div>
+                <div id="invertersCategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div id="invertersModelsView" class="hidden animate-fade">
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-200 dark:border-gray-700">
+                    <div>
+                        <button onclick="backToInverterCategories()" class="text-sm font-bold text-primary hover:underline flex items-center gap-1 mb-2">
+                            <i class="fa-solid fa-arrow-right"></i> عودة لتصنيفات الأجهزة
+                        </button>
+                        <h2 id="modelsViewTitle" class="text-2xl font-black text-gray-900 dark:text-white">أجيال وموديلات العائلة</h2>
+                    </div>
+                </div>
+                <div id="invertersModelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div id="inverterDetailView" class="hidden animate-fade">
+                <div class="mb-6">
+                    <button onclick="backToModelsView()" class="text-sm font-bold text-primary hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-right"></i> عودة لقائمة الأجيال والموديلات
+                    </button>
+                </div>
+                <div id="inverterDetailContent" class="space-y-8">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: Electronic Boards & Failure Components ================= -->
+        <section id="tab-boards" class="tab-content hidden animate-fade">
+            <div class="mb-8 text-center md:text-right">
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2"><i class="fa-solid fa-microchip text-primary mr-2 ml-2"></i>اللوحات الإلكترونية والقطع المعرضة للتلف وبدائلها</h2>
+                <p class="text-gray-600 dark:text-gray-400">دليل مهندس الصيانة لقطع الغيار الأصلية والبدائل المعتمدة في اللوحات الرئيسية (Control, Power, MPPT).</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-primary"></i> اللوحات الإلكترونية الأساسية
+                    </h3>
+                    <div id="boardsListContainer" class="space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white dark:bg-dark_card p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-6">
+                    <div id="boardDetailsContent">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: Diagnostics & Error Codes ================= -->
+        <section id="tab-diagnostics" class="tab-content hidden animate-fade">
+            <div class="mb-8 text-center md:text-right">
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2"><i class="fa-solid fa-stethoscope text-primary mr-2 ml-2"></i>المشخص البصري الذكي لأعطال الأجهزة</h2>
+                <p class="text-gray-600 dark:text-gray-400">اختر الجهاز وكود التحذير أو الخطأ لتحديد مكان القطع التالفة وتفاصيل العطل بدقة هندسية متناهية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white dark:bg-dark_card p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-5">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2 border-b pb-3 dark:border-gray-700">
+                            <i class="fa-solid fa-filter text-primary"></i> بيانات الفحص التشخيصي
+                        </h3>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">اختر عائلة الجهاز:</label>
+                            <select id="diagDeviceSelect" onchange="onDiagnosticDeviceChange()" class="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary text-gray-800 dark:text-white font-medium">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">اختر كود التحذير / الخطأ (Code):</label>
+                            <select id="diagErrorSelect" onchange="resetDiagnosticDisplay()" class="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary text-gray-800 dark:text-white font-medium">
+                                <option value="">-- اختر الجهاز أولاً --</option>
+                            </select>
+                        </div>
+
+                        <button onclick="runDiagnostics()" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-bolt"></i> تشخيص العطل وتحديد مكان التلف
+                        </button>
+                    </div>
+
+                    <div id="diagResultBox" class="hidden bg-white dark:bg-dark_card p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-3">
+                        <h4 class="font-bold text-primary text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i> تقرير الفحص الفني
+                        </h4>
+                        <div id="diagResultContent" class="text-sm text-gray-600 dark:text-gray-300 space-y-2">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="bg-white dark:bg-dark_card p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 h-full flex flex-col">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2 border-b pb-3 dark:border-gray-700 mb-4">
+                            <i class="fa-solid fa-bullseye text-red-500"></i> تحديد مكان القطع التالفة على اللوحة
+                        </h3>
+                        
+                        <div class="relative flex-grow bg-gray-900 rounded-2xl overflow-hidden min-h-[400px] flex items-center justify-center border border-gray-800 shadow-inner">
+                            <img id="boardDiagramImage" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="PCB Diagram" class="w-full h-full object-cover opacity-75">
+                            <div class="absolute inset-0 bg-black/50"></div>
+                            
+                            <div id="pinpointMarker" class="hidden absolute w-20 h-20 border-4 border-red-500 rounded-full animate-ping pointer-events-none transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center bg-red-500/20">
+                                <div class="w-5 h-5 bg-red-600 rounded-full shadow-2xl animate-pulse"></div>
+                            </div>
+
+                            <div id="boardMessageOverlay" class="absolute inset-0 flex items-center justify-center text-center p-8 bg-black/70 backdrop-blur-sm">
+                                <p class="text-white font-semibold text-base leading-relaxed"><i class="fa-solid fa-hand-pointer ml-2 text-primary"></i> يرجى اختيار كود التحذير والضغط على "تشخيص العطل" لتحديد مكان القطع المتضررة على اللوحة الإلكترونية بدقة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: Component Search ================= -->
+        <section id="tab-component-search" class="tab-content hidden animate-fade">
+            <div class="mb-8 text-center md:text-right">
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">
+                    <i class="fa-solid fa-magnifying-glass text-primary mr-2 ml-2"></i> البحث عن القطع الإلكترونية وبدائلها
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400">أدخل رقم القطعة فقط للبحث عن وظيفتها والبدائل المعتمدة.</p>
+            </div>
+            <div class="bg-white dark:bg-dark_card p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-6">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" id="componentSearchInput" placeholder="أدخل رقم القطعة فقط، مثال: TMS320F28335 أو IRG4PC50UD" class="flex-1 p-3.5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary text-gray-800 dark:text-white font-medium" />
+                    <button onclick="searchComponent()" class="bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-8 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-search"></i> بحث
+                    </button>
+                </div>
+                <div id="componentSearchResult" class="mt-4 space-y-4">
+                    <!-- النتائج تظهر هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: Incident Reports ================= -->
+        <section id="tab-reports" class="tab-content hidden animate-fade">
+            <div class="mb-8 text-center md:text-right">
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2"><i class="fa-solid fa-file-medical text-primary mr-2 ml-2"></i>التقارير الميدانية وخطة استكشاف الأخطاء</h2>
+                <p class="text-gray-600 dark:text-gray-400">سجل الخدمة الميدانية وتحليل الأعطال الحرجة (حالة تحذيرات النظام).</p>
+            </div>
+
+            <div class="bg-white dark:bg-dark_card p-8 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-6 border-b border-gray-200 dark:border-gray-700 gap-4">
+                    <div>
+                        <span class="bg-red-500/10 text-red-500 text-xs font-bold px-3.5 py-1.5 rounded-full border border-red-500/20">عطل حرج - نوبة العمل الحالية (كود 01)</span>
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mt-3">تقرير حالة: تحذيرات النظام وارتفاع الجهد</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1"><i class="fa-solid fa-clock ml-1"></i> وقت التسجيل: نوبة العمل الحالية | الجهاز المستهدف: InfiniSolar / Huawei</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700 text-sm">
+                        <p class="font-bold text-primary mb-1">وقت التوقف المتوقع للإصلاح:</p>
+                        <p class="text-gray-700 dark:text-gray-300"><i class="fa-solid fa-stopwatch mr-1"></i> 30 - 45 دقيقة كحد أقصى</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 dark:bg-gray-900/50 p-6 rounded-2xl border border-gray-200 dark:border-gray-800">
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2 text-base">
+                            <i class="fa-solid fa-magnifying-glass-chart text-primary"></i> التحليل والجذر المتوقع (Root Cause)
+                        </h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                            تتنوع التحذيرات الـ 18 المعتمدة بين مشاكل جهد وتردد الشبكة العامة (أكواد 01-05), ومشاكل التأريض وحماية الطوارئ، مروراً بارتفاع درجات الحرارة والأحمال الزائدة. تتطلب مقارنة مع سجلات الصيانة السابقة (مثل أعطال مراوح التبريد وقراءات المعايرة).
+                        </p>
+                        <div class="bg-amber-50 dark:bg-amber-950/30 p-3.5 rounded-xl border border-amber-200 dark:border-amber-900/50 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+                            <span class="font-bold block mb-1">توصية مرجع الصيانة الوقائية:</span>
+                            مراجعة قراءات الشاشة وسجلات الـ Warning دورياً كل أسبوعين وتنظيف فلاتر التهوية والمراوح بانتظام.
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-gray-900/50 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2 text-base">
+                                <i class="fa-solid fa-toolbox text-green-500"></i> أدوات الفحص الميداني المطلوبة
+                            </h4>
+                            <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300">
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-primary"></i> جهاز قياس متعدد (Digital Multimeter True-RMS)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-primary"></i> مشبك تيار (Clamp Meter DC/AC)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-primary"></i> مفك عزل معتمد لفحص التوصيلات والفيوزات والمراوح
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500">
+                            <span class="font-semibold">ملاحظة تاريخية:</span> تطلبت مشاكل مشابهة في عواكس سابقة فحص المعايرة واستبدال المراوح التالفة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white dark:bg-dark_card border-t border-gray-200 dark:border-gray-700 py-6 mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
+        <p>SolarFix Pro &copy; 2026 - نظام الصيانة والتشخيص المتقدم لأنظمة الطاقة الشمسية والعواكس الهجينة.</p>
+    </footer>
+
+    <script>
+        // ========== بيانات الأجهزة ==========
+        const invertersData = [
+            {
+                id: 'huawei',
+                name: 'Huawei SUN2000 Series',
+                range: '2kW - 100kW+ (Grid-Tie & Hybrid)',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Feldkirch-Huawei_photovoltaic_inverter-01ASD.jpg/800px-Feldkirch-Huawei_photovoltaic_inverter-01ASD.jpg',
+                wallpapers: [
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Feldkirch-Huawei_photovoltaic_inverter-01ASD.jpg/800px-Feldkirch-Huawei_photovoltaic_inverter-01ASD.jpg',
+                    'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=1200&q=85',
+                    'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1200&q=85',
+                    'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=85'
+                ],
+                description: 'عواكس هواوي الذكية الرائدة عالمياً في الكفاءة العالية، الحماية المتقدمة ضد القوس الكهربائي (AFCI)، والتكامل السحابي الفائق.',
+                models: [
+                    {
+                        name: 'Huawei SUN2000-2-6KTL-L1',
+                        capacity: '2kW - 6kW (Single-Phase)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: { pvVoltage: 'DC 100V - 550V', mppt: '2 MPPT (12.5A)', acOutput: '230VAC, 1-Phase', battery: 'اختياري', efficiency: '98.4%' },
+                        architecture: 'عاكس سكني ذكي بتقنية AI للحماية والتشخيص، مناسب للمنازل والشقق.',
+                        loadSizes: [
+                            '2kW: أحمال أساسية (حتى 1600 واط)',
+                            '3kW: شقة صغيرة (حتى 2400 واط)',
+                            '4-6kW: منزل متوسط (حتى 4800 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Alarm 2001 - جهد DC مرتفع', solution: 'إعادة توزيع سلاسل الألواح لتقليل جهد الفتح.' },
+                                    { description: 'Alarm 2002 - جهد الشبكة غير مستقر', solution: 'فحص استقرار الشبكة وضبط حدود الجهد.' },
+                                    { description: 'Alarm 2032 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح وفحص التهوية.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'فشل الاتصال بالمراقبة السحابية', solution: 'فحص اتصال الإنترنت وإعدادات الشبكة.' },
+                                    { description: 'مشاكل في مروحة التبريد', solution: 'استبدال المروحة التالفة.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Huawei SUN2000-3-10KTL-M1',
+                        capacity: '3kW - 10kW (3-Phase Hybrid)',
+                        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Feldkirch-Huawei_photovoltaic_inverter-01ASD.jpg/800px-Feldkirch-Huawei_photovoltaic_inverter-01ASD.jpg',
+                        specs: { pvVoltage: 'DC 140V - 980V', mppt: '2 MPPT (11A)', acOutput: '380V/400V, 3-Phase', battery: 'LUNA2000', efficiency: '98.6%' },
+                        architecture: 'منظومة سكنية وتجارية متقدمة، تدعم بطاريات الليثيوم بجهد عالي، ومراقبة عبر تطبيق FusionSolar.',
+                        loadSizes: [
+                            '3-5kW: منزل صغير (حتى 4000 واط)',
+                            '6-10kW: منزل كبير أو محل تجاري (حتى 8000 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Alarm 2001 - جهد DC مرتفع', solution: 'إعادة توزيع سلاسل الألواح.' },
+                                    { description: 'Alarm 2032 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح والمشتتات.' },
+                                    { description: 'Alarm 2065 - خطأ في نظام AFCI', solution: 'فحص التوصيلات واكتشاف القوس الكهربائي.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'عطل في مروحة التبريد', solution: 'استبدال المروحة.' },
+                                    { description: 'مشاكل في الاتصال بالبطارية LUNA2000', solution: 'فحص كابلات الاتصال وإعدادات البطارية.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Huawei SUN2000-12-25KTL-M5',
+                        capacity: '12kW - 25kW (Commercial)',
+                        image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80',
+                        specs: { pvVoltage: 'DC 200V - 1100V', mppt: '2-3 MPPT', acOutput: '400V 3-Phase', battery: 'دعم تخزين تجاري', efficiency: '98.7%' },
+                        architecture: 'عواكس تجارية للمشاريع الصغيرة والمتوسطة، موثوقية عالية وتبريد طبيعي.',
+                        loadSizes: [
+                            '12-15kW: محلات ومكاتب (حتى 12000 واط)',
+                            '20-25kW: مصانع صغيرة (حتى 20000 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Alarm 2001 - جهد DC مرتفع', solution: 'ضبط سلاسل الألواح.' },
+                                    { description: 'Alarm 2032 - ارتفاع درجة الحرارة', solution: 'تحسين التهوية.' },
+                                    { description: 'Alarm 3001 - عطل في الشبكة', solution: 'فحص الشبكة والقواطع.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في مستشعرات الجهد', solution: 'فحص المستشعرات واستبدالها.' },
+                                    { description: 'أعطال في لوحة التحكم', solution: 'إعادة برمجة أو استبدال اللوحة.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Huawei SUN2000-30-100KTL-M3',
+                        capacity: '30kW - 100kW+ (Utility)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: { pvVoltage: 'DC 200V - 1100V', mppt: '6-10 MPPT', acOutput: '400V/480V 3-Phase', battery: 'دعم تخزين', efficiency: '98.8%' },
+                        architecture: 'أنظمة ضخمة للمشاريع الكبرى والمزارع الشمسية، مصممة للعمل المستمر.',
+                        loadSizes: [
+                            '30-50kW: مشاريع زراعية (حتى 40000 واط)',
+                            '60-100kW: محطات صغيرة (حتى 80000 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Alarm 2001 - جهد DC مرتفع', solution: 'توزيع الألواح بشكل صحيح.' },
+                                    { description: 'Alarm 3001 - عطل في الشبكة', solution: 'فحص جودة الشبكة.' },
+                                    { description: 'Alarm 4001 - خطأ في نظام التبريد', solution: 'صيانة نظام التبريد.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'أعطال في وحدات IGBT', solution: 'استبدال وحدات IGBT.' },
+                                    { description: 'مشاكل في الاتصالات', solution: 'فحص بروتوكولات الاتصال.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'sungrow',
+                name: 'Sungrow SH & SG Series',
+                range: '3kW - 250kW (Residential & C&I)',
+                image: 'https://images.unsplash.com/photo-1548613146-c0276ef78859?w=800&q=80',
+                description: 'علامة عالمية رائدة في العواكس التجارية والهجينة، تتميز بقوة التحمل، الكفاءة العالية، ودعم الشبكات المعقدة.',
+                models: [
+                    {
+                        name: 'Sungrow SH5.0RS',
+                        capacity: '5kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1548613146-c0276ef78859?w=600&q=80',
+                        specs: { pvVoltage: 'DC 150V - 600V', mppt: '2 MPPT', acOutput: '230VAC', battery: 'High Voltage Li-Ion', efficiency: '98.4%' },
+                        architecture: 'عاكس هجين سكني مثالي للمنازل، مع دعم للبطاريات عالية الجهد.',
+                        loadSizes: ['5kW: منزل متوسط (حتى 4000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Fault 01 - جهد الشبكة مرتفع', solution: 'ضبط حدود الجهد.' },
+                                    { description: 'Fault 02 - جهد الشبكة منخفض', solution: 'فحص الشبكة وتحسينها.' },
+                                    { description: 'Fault 10 - خطأ في الشبكة', solution: 'فحص التوصيلات.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في الاتصال بالبطارية', solution: 'فحص الكابلات والتوافق.' },
+                                    { description: 'ارتفاع درجة الحرارة', solution: 'تنظيف المراوح والتهوية.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Sungrow SH10RT',
+                        capacity: '10kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1548613146-c0276ef78859?w=600&q=80',
+                        specs: { pvVoltage: 'DC 150V - 1000V', mppt: '2-3 MPPT', acOutput: '230V/400V', battery: 'HV Li-Ion', efficiency: '98.4%' },
+                        architecture: 'عاكس هجين أقوى للمنازل الكبيرة أو الشركات الصغيرة.',
+                        loadSizes: ['10kW: منزل كبير أو محل تجاري (حتى 8000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Fault 01 - جهد الشبكة مرتفع', solution: 'ضبط حدود الجهد.' },
+                                    { description: 'Fault 02 - جهد الشبكة منخفض', solution: 'فحص الشبكة.' },
+                                    { description: 'Fault 11 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'عطل في مروحة التبريد', solution: 'استبدال المروحة.' },
+                                    { description: 'مشاكل في نظام إدارة الطاقة', solution: 'إعادة ضبط المصنع.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Sungrow SG10RT',
+                        capacity: '10kW (Commercial 3-Phase)',
+                        image: 'https://images.unsplash.com/photo-1548613146-c0276ef78859?w=600&q=80',
+                        specs: { pvVoltage: 'DC 200V - 1000V', mppt: '2 MPPT', acOutput: '400V 3-Phase', battery: 'اختياري', efficiency: '98.5%' },
+                        architecture: 'عاكس تجاري ثلاثي الطور للمشاريع الصغيرة والمتوسطة.',
+                        loadSizes: ['10kW: محلات ومكاتب (حتى 8000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Fault 01 - جهد الشبكة مرتفع', solution: 'ضبط حدود الجهد.' },
+                                    { description: 'Fault 02 - جهد الشبكة منخفض', solution: 'فحص الشبكة.' },
+                                    { description: 'Fault 12 - خطأ في العاكس', solution: 'إعادة تشغيل العاكس.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في لوحة التحكم', solution: 'استبدال لوحة التحكم.' },
+                                    { description: 'أعطال في المكثفات', solution: 'فحص المكثفات واستبدالها.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Sungrow SG110CX',
+                        capacity: '110kW (Large Commercial)',
+                        image: 'https://images.unsplash.com/photo-1548613146-c0276ef78859?w=600&q=80',
+                        specs: { pvVoltage: 'DC 200V - 1100V', mppt: '10 MPPT', acOutput: '480V 3-Phase', battery: 'دعم تخزين', efficiency: '98.7%' },
+                        architecture: 'عاكس ضخم للمشاريع التجارية والصناعية الكبيرة.',
+                        loadSizes: ['110kW: مشاريع صناعية (حتى 88000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Fault 01 - جهد الشبكة مرتفع', solution: 'ضبط حدود الجهد.' },
+                                    { description: 'Fault 05 - خطأ في التردد', solution: 'فحص استقرار التردد.' },
+                                    { description: 'Fault 20 - خطأ في الاتصال', solution: 'فحص اتصالات النظام.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'أعطال في وحدات IGBT', solution: 'استبدال وحدات IGBT.' },
+                                    { description: 'مشاكل في نظام التبريد', solution: 'صيانة نظام التبريد.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'deye',
+                name: 'Deye Hybrid Series',
+                range: '3kW - 50kW (Low & High Voltage)',
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
+                description: 'العواكس الأكثر مرونة في السوق لسهولة ربطها بجميع أنواع البطاريات ودعم المولدات وخاصية الشحن والتفريغ المتقدمة.',
+                models: [
+                    {
+                        name: 'Deye SUN-3.6-8K-SG04LP3',
+                        capacity: '3.6kW - 8kW (Low Voltage Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 500V', mppt: '2 MPPT', acOutput: '230V/400V', battery: '48V', efficiency: '97.6%' },
+                        architecture: 'عاكس هجين بجهد منخفض، يدعم بنوك بطاريات 48 فولت، مناسب للمنازل.',
+                        loadSizes: [
+                            '3.6-5kW: منزل صغير (حتى 4000 واط)',
+                            '6-8kW: منزل متوسط (حتى 6400 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'F13 - خطأ في تبديل وضع العمل', solution: 'إعادة تشغيل الجهاز.' },
+                                    { description: 'F18 - جهد الشبكة غير مستقر', solution: 'فحص الشبكة.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في الشاحن الشمسي', solution: 'فحص الشاحن ومنظم الجهد.' },
+                                    { description: 'تلف المكثفات', solution: 'استبدال المكثفات.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Deye SUN-12-16K-SG05LP3',
+                        capacity: '12kW - 16kW (High Voltage Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: { pvVoltage: 'DC 200V - 800V', mppt: '2-3 MPPT', acOutput: '400V 3-Phase', battery: 'HV', efficiency: '97.8%' },
+                        architecture: 'عاكس هجين عالي الجهد للمنازل الكبيرة والمشاريع التجارية الصغيرة.',
+                        loadSizes: ['12-16kW: منزل كبير أو ورشة صغيرة (حتى 12800 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'F13 - خطأ في تبديل وضع العمل', solution: 'إعادة ضبط النظام.' },
+                                    { description: 'F22 - جهد البطارية مرتفع', solution: 'فحص إعدادات الشحن.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في نظام التبريد', solution: 'تنظيف المراوح.' },
+                                    { description: 'أعطال في لوحة التحكم', solution: 'استبدال اللوحة.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Deye SUN-30-50K-SG01HP3',
+                        capacity: '30kW - 50kW (Commercial)',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: { pvVoltage: 'DC 200V - 1000V', mppt: '3-4 MPPT', acOutput: '400V 3-Phase', battery: 'HV', efficiency: '98.0%' },
+                        architecture: 'عاكس تجاري قوي للمشاريع المتوسطة والكبيرة.',
+                        loadSizes: ['30-50kW: مصانع وعمارات (حتى 40000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'F13 - خطأ في تبديل وضع العمل', solution: 'إعادة تشغيل الجهاز.' },
+                                    { description: 'F26 - عطل في العاكس', solution: 'فحص العاكس وإصلاحه.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'أعطال في IGBT', solution: 'استبدال IGBT.' },
+                                    { description: 'مشاكل في الاتصالات', solution: 'فحص الاتصالات.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'sma',
+                name: 'SMA Sunny Tripower / Boy',
+                range: '3kW - 110kW (German Engineering)',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Solar_Wechselrichter_SMA_STP_8.0.jpg/800px-Solar_Wechselrichter_SMA_STP_8.0.jpg',
+                description: 'الخبرة الألمانية العريقة في صناعة العواكس بأعلى معايير الأمان، الاعتمادية، والعمر التشغيلي الطويل جداً.',
+                models: [
+                    {
+                        name: 'SMA Sunny Boy 3.0/4.0/5.0',
+                        capacity: '3kW - 5kW (Residential)',
+                        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Solar_Wechselrichter_SMA_STP_8.0.jpg/800px-Solar_Wechselrichter_SMA_STP_8.0.jpg',
+                        specs: { pvVoltage: 'DC 100V - 600V', mppt: '2 MPPT', acOutput: '230VAC', battery: 'اختياري', efficiency: '97.5%' },
+                        architecture: 'عواكس سكنية موثوقة بتصميم ألماني متين.',
+                        loadSizes: [
+                            '3kW: منزل صغير (حتى 2400 واط)',
+                            '4-5kW: منزل متوسط (حتى 4000 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Event 101 - جهد الشبكة مرتفع', solution: 'ضبط حدود الجهد.' },
+                                    { description: 'Event 202 - عطل في العاكس', solution: 'إعادة تشغيل العاكس.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في الاتصال بالشبكة', solution: 'فحص التوصيلات.' },
+                                    { description: 'تلف في وحدات التحكم', solution: 'استبدال الوحدة.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'SMA Sunny Tripower X 12/15/20/25',
+                        capacity: '12kW - 25kW (Commercial)',
+                        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Solar_Wechselrichter_SMA_STP_8.0.jpg/800px-Solar_Wechselrichter_SMA_STP_8.0.jpg',
+                        specs: { pvVoltage: 'DC 260V - 1000V', mppt: '3 MPPT', acOutput: '400V 3-Phase', battery: 'اختياري', efficiency: '98.2%' },
+                        architecture: 'عواكس تجارية ثلاثية الطور للمشاريع المتوسطة.',
+                        loadSizes: ['12-25kW: محلات ومصانع صغيرة (حتى 20000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Event 3501 - فقدان الشبكة', solution: 'فحص قواطع الشبكة.' },
+                                    { description: 'Event 4501 - خطأ في الشبكة', solution: 'فحص جودة الشبكة.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'أعطال في لوحة القدرة', solution: 'استبدال لوحة القدرة.' },
+                                    { description: 'مشاكل في التبريد', solution: 'تنظيف المراوح.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'SMA Sunny Tripower Core1 50/60/100',
+                        capacity: '50kW - 100kW (Large Commercial)',
+                        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Solar_Wechselrichter_SMA_STP_8.0.jpg/800px-Solar_Wechselrichter_SMA_STP_8.0.jpg',
+                        specs: { pvVoltage: 'DC 500V - 1000V', mppt: '6-12 MPPT', acOutput: '400V 3-Phase', battery: 'اختياري', efficiency: '98.4%' },
+                        architecture: 'أنظمة ضخمة للمشاريع الصناعية والمزارع الشمسية.',
+                        loadSizes: ['50-100kW: مشاريع صناعية كبيرة (حتى 80000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Event 3501 - فقدان الشبكة', solution: 'فحص التوصيلات.' },
+                                    { description: 'Event 5501 - عطل في النظام', solution: 'إعادة تشغيل النظام.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'أعطال في وحدات IGBT', solution: 'استبدال IGBT.' },
+                                    { description: 'مشاكل في نظام التهوية', solution: 'تنظيف المروحة.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'infinisolar',
+                name: 'InfiniSolar Series',
+                range: '1kW - 30kW+ (Hybrid & Off-Grid)',
+                image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=800&q=80',
+                description: 'عواكس هجينة متطورة تدعم التغذية للشبكة والعمل مع البطاريات والأنظمة المستقلة، مع عدة أجيال تلبي مختلف الاحتياجات السكنية والتجارية.',
+                models: [
+                    {
+                        name: 'InfiniSolar V II 1.5KW',
+                        capacity: '1.5kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'MPPT: 120-380VDC, Max Voc: 400VDC',
+                            mppt: 'MPPT واحد',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '12/24VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: '2000W',
+                        mpptRange: '120VDC - 380VDC',
+                        maxVoc: '400VDC',
+                        parallel: 'غير مدعوم',
+                        architecture: 'طراز اقتصادي من الجيل الثاني مناسب للمنازل الصغيرة والأحمال الأساسية.',
+                        loadSizes: [
+                            '1.5kW: إنارة، شاشات، ثلاجة صغيرة، راوتر (حتى 1200 واط)',
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Warning 01/02 - جهد الشبكة غير مستقر', solution: 'فحص جهد الشبكة وضبط الحماية.' },
+                                    { description: 'Warning 03/04 - تردد الشبكة خارج النطاق', solution: 'فحص مصدر التغذية.' },
+                                    { description: 'Warning 05 - جهد الشبكة مرتفع لفترة طويلة', solution: 'ضبط حدود الجهد.' }
+                                ]
+                            },
+                            {
+                                category: 'مشاكل البطارية',
+                                errors: [
+                                    { description: 'Warning 13 - جهد البطارية منخفض', solution: 'شحن البطارية.' },
+                                    { description: 'Warning 15 - البطارية غير موصولة', solution: 'فحص التوصيلات.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'InfiniSolar V II 2KW',
+                        capacity: '2kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'MPPT: 90-430VDC, Max Voc: 450VDC',
+                            mppt: 'MPPT واحد',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '24VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: '3000W',
+                        mpptRange: '90VDC - 430VDC',
+                        maxVoc: '450VDC',
+                        parallel: 'يدعم حتى 9 أجهزة',
+                        architecture: 'إصدار 2 كيلو واط مع دعم التوازي حتى 9 أجهزة، مناسب للشقق والمنظومات المتوسطة الصغيرة.',
+                        loadSizes: [
+                            '2kW: ثلاجة، غسالة، إضاءة، أجهزة منزلية أساسية (حتى 1600 واط)',
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Warning 01/02 - جهد الشبكة غير مستقر', solution: 'فحص الشبكة وضبط الجهد.' },
+                                    { description: 'Warning 06 - فقدان التأريض', solution: 'فحص كابل التأريض.' },
+                                    { description: 'Warning 08 - موجة الشبكة غير مناسبة', solution: 'تحسين جودة الموجة.' }
+                                ]
+                            },
+                            {
+                                category: 'مشاكل البطارية',
+                                errors: [
+                                    { description: 'Warning 13 - جهد البطارية منخفض', solution: 'شحن البطارية.' },
+                                    { description: 'Warning 15 - البطارية غير موصولة', solution: 'فحص توصيلات البطارية.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'InfiniSolar V II 3KW (24V/48V)',
+                        capacity: '3kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'MPPT: 120-430VDC, Max Voc: 450VDC',
+                            mppt: 'MPPT واحد',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '24VDC أو 48VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: '4000W',
+                        mpptRange: '120VDC - 430VDC',
+                        maxVoc: '450VDC',
+                        parallel: 'يدعم حتى 9 أجهزة (27kW) أو ربط 3-Phase',
+                        architecture: 'طراز 3 كيلو واط متوفر بنسختين 24/48 فولت، يدعم التوازي حتى 9 أجهزة أو الربط ثلاثي الطور، مناسب للمنازل والمكاتب ذات الأحمال المتوسطة.',
+                        loadSizes: [
+                            '3kW: مكيف صغير، مضخة مياه، ثلاجة، غسالة (حتى 2400 واط)',
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Warning 01/02 - جهد الشبكة غير مستقر', solution: 'فحص الشبكة.' },
+                                    { description: 'Warning 07 - اكتشاف تشغيل جزئي', solution: 'التحقق من فصل الشبكة.' }
+                                ]
+                            },
+                            {
+                                category: 'مشاكل البطارية',
+                                errors: [
+                                    { description: 'Warning 14 - انخفاض جهد البطارية عند انقطاع الشبكة', solution: 'فحص البطارية والشحن.' },
+                                    { description: 'Fault 03 - جهد البطارية مرتفع جداً', solution: 'ضبط إعدادات الشحن.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'InfiniSolar V II 5KW/6KW',
+                        capacity: '5kW - 6kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'MPPT: 120-430VDC, Max Voc: 450-500VDC',
+                            mppt: 'MPPT واحد',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '48VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: '6000W - 8000W',
+                        mpptRange: '120VDC - 430VDC',
+                        maxVoc: '450VDC - 500VDC',
+                        parallel: 'يدعم حتى 9 أجهزة',
+                        architecture: 'الأخ الأكبر للعائلة بقدرة 5-6 كيلو واط، يدعم أحمال بدء عالية، مناسب للمنازل الكبيرة والمحلات التجارية.',
+                        loadSizes: [
+                            '5kW: منزل كبير مع 3 مكيفات وأجهزة متعددة (حتى 4000 واط)',
+                            '6kW: أحمال أعلى قليلاً (حتى 4800 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Warning 01/02 - جهد الشبكة غير مستقر', solution: 'فحص الشبكة وضبط الجهد.' },
+                                    { description: 'Warning 05 - جهد الشبكة مرتفع لفترة طويلة', solution: 'ضبط حدود الجهد.' },
+                                    { description: 'Warning 09 - تيار الخرج مرتفع', solution: 'فحص الأحمال.' }
+                                ]
+                            },
+                            {
+                                category: 'مشاكل البطارية',
+                                errors: [
+                                    { description: 'Warning 13 - جهد البطارية منخفض', solution: 'شحن البطارية.' },
+                                    { description: 'Warning 17 - جهد الألواح مرتفع', solution: 'إعادة توزيع الألواح.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'عطل في مروحة التبريد', solution: 'استبدال المروحة.' },
+                                    { description: 'مشاكل في شاشة العرض', solution: 'إصلاح الشاشة.' }
+                                ]
+                            }
+                        ]
+                    },
+                    // الأجهزة البديلة
+                    {
+                        name: 'EASUN Power iSolar SMV (مكافئ لـ V II)',
+                        capacity: '1.5kW - 6kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'نفس مواصفات V II',
+                            mppt: 'MPPT واحد',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '12/24/48VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: 'حسب الطراز',
+                        mpptRange: '90-430VDC',
+                        maxVoc: '450-500VDC',
+                        parallel: 'حسب الطراز',
+                        architecture: 'أجهزة معاد تسميتها مطابقة تماماً في المكونات الداخلية واللوحات الإلكترونية لسلسلة InfiniSolar V II.',
+                        loadSizes: [
+                            '1.5-3kW: أحمال منزلية أساسية',
+                            '5-6kW: منازل كبيرة ومحلات'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Warning 01/02 - جهد الشبكة غير مستقر', solution: 'فحص الشبكة.' }
+                                ]
+                            },
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في الشاحن الشمسي', solution: 'فحص الشاحن.' },
+                                    { description: 'تلف المكثفات', solution: 'استبدال المكثفات.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'MUST Solar PH1800 Series (منافس مباشر)',
+                        capacity: '1.5kW - 6kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'MPPT: 120-430VDC',
+                            mppt: 'MPPT واحد',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '24/48VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: 'حسب الطراز',
+                        mpptRange: '120-430VDC',
+                        maxVoc: '450VDC',
+                        parallel: 'يدعم التوازي',
+                        architecture: 'منافس مباشر بنفس الفئة ونطاق جهد MPPT عالي ورسم الشاشة.',
+                        loadSizes: [
+                            '1.5-3kW: أحمال منزلية',
+                            '5-6kW: أحمال أكبر'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'مشاكل الشبكة',
+                                errors: [
+                                    { description: 'Warning 01/02 - جهد الشبكة غير مستقر', solution: 'فحص الشبكة.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'FelicitySolar / MPP Solar PIP Series (مكافئ)',
+                        capacity: '1.5kW - 6kW (Hybrid)',
+                        image: 'https://images.unsplash.com/photo-1509391365360-e835f377c86a?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'MPPT: 90-430VDC',
+                            mppt: 'MPPT واحد',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '24/48VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: 'حسب الطراز',
+                        mpptRange: '90-430VDC',
+                        maxVoc: '450VDC',
+                        parallel: 'يدعم التوازي',
+                        architecture: 'تعتمد على نفس المعمارية في تصميم لوحات القدرة ولوحات التحكم.',
+                        loadSizes: [
+                            '1.5-3kW: منازل صغيرة',
+                            '5-6kW: منازل متوسطة'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'مشاكل في لوحة القدرة', solution: 'فحص اللوحة.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Axpert VM III (من Voltronic - Off-Grid)',
+                        capacity: '1.5kW - 6kW (Off-Grid)',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: {
+                            pvVoltage: 'MPPT: 120-450VDC',
+                            mppt: 'MPPT مزدوج في بعض الطرز',
+                            acOutput: '220/230/240VAC، 1-Phase',
+                            battery: '24/48VDC',
+                            efficiency: 'غير محدد'
+                        },
+                        maxPVPower: 'حسب الطراز',
+                        mpptRange: '120-450VDC',
+                        maxVoc: '500VDC',
+                        parallel: 'يدعم التوازي حتى 9 أجهزة',
+                        architecture: 'تشبهها في التصميم الخارجي والواجهة والشاشة القابلة للفصل، ولكن مخصصة للعمل الأوف جرايد بدون خاصية ضخ الكهرباء للشبكة.',
+                        loadSizes: [
+                            '1.5-3kW: أنظمة مستقلة صغيرة',
+                            '5-6kW: أنظمة مستقلة متوسطة'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'mks',
+                name: 'Axpert MKS Series',
+                range: '1kW - 11kW (Off-Grid)',
+                image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&q=80',
+                description: 'العواكس الأكثر شهرة للأنظمة المستقلة (Off-Grid) بجهود ألواح عالية وتصميم قوي.',
+                models: [
+                    {
+                        name: 'Axpert MKS I',
+                        capacity: '1kW - 3kW',
+                        image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 450V', mppt: 'MPPT واحد', acOutput: '230VAC', battery: '12V/24V/48V', efficiency: '93%' },
+                        architecture: 'الجيل الأول من MKS، مناسب للأنظمة الصغيرة المستقلة.',
+                        loadSizes: [
+                            '1kW: إضاءة وشواحن (حتى 800 واط)',
+                            '2kW: ثلاجة وغسالة (حتى 1600 واط)',
+                            '3kW: منزل صغير (حتى 2400 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 03 - جهد البطارية مرتفع', solution: 'ضبط إعدادات الشحن.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Axpert MKS II',
+                        capacity: '3kW - 5kW',
+                        image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 450V', mppt: 'MPPT واحد/مزدوج', acOutput: '230VAC', battery: '24V/48V', efficiency: '94%' },
+                        architecture: 'الجيل الثاني مع تحسين الكفاءة ودعم أفضل للبطاريات.',
+                        loadSizes: [
+                            '3kW: منزل صغير (حتى 2400 واط)',
+                            '5kW: منزل متوسط (حتى 4000 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 02 - جهد البطارية منخفض', solution: 'شحن البطارية.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Axpert MKS III',
+                        capacity: '5kW',
+                        image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 500V', mppt: 'MPPT مزدوج', acOutput: '230VAC', battery: '48V', efficiency: '95%' },
+                        architecture: 'الجيل الثالث مع MPPT مزدوج وكفاءة أعلى.',
+                        loadSizes: ['5kW: منزل متوسط مع مكيف (حتى 4000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 05 - جهد الخرج مرتفع', solution: 'فحص دائرة الخرج.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Axpert MKS IV',
+                        capacity: '5kW - 11kW',
+                        image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 500V', mppt: 'MPPT مزدوج', acOutput: '230VAC', battery: '48V', efficiency: '95%' },
+                        architecture: 'الجيل الرابع بقدرات أعلى، مناسب للمنازل الكبيرة والمشاريع الصغيرة.',
+                        loadSizes: [
+                            '5kW: منزل متوسط (حتى 4000 واط)',
+                            '8-11kW: منزل كبير أو ورشة (حتى 8800 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 08 - حمل زائد حرج', solution: 'فصل الأحمال الزائدة فوراً.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'vm',
+                name: 'Axpert VM Series',
+                range: '1.2kW - 6kW (Compact Off-Grid)',
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
+                description: 'سلسلة الموديلات الاقتصادية والمدمجة (VM I, II, III, IV) مع شاشات قابلة للفصل وتصميم أنيق.',
+                models: [
+                    {
+                        name: 'Axpert VM I',
+                        capacity: '1.2kW - 3kW',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 450V', mppt: 'MPPT واحد', acOutput: '230VAC', battery: '12V/24V', efficiency: '93%' },
+                        architecture: 'الجيل الأول الاقتصادي، مناسب للأنظمة الصغيرة.',
+                        loadSizes: [
+                            '1.2kW: إضاءة وشواحن (حتى 1000 واط)',
+                            '2-3kW: ثلاجة وغسالة وأجهزة أساسية (حتى 2400 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 03 - جهد البطارية مرتفع', solution: 'ضبط الشحن.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Axpert VM II',
+                        capacity: '3kW - 5kW',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 450V', mppt: 'MPPT واحد/مزدوج', acOutput: '230VAC', battery: '24V/48V', efficiency: '94%' },
+                        architecture: 'الجيل الثاني مع شاشة قابلة للفصل وتحسينات في التصميم.',
+                        loadSizes: [
+                            '3kW: منزل صغير (حتى 2400 واط)',
+                            '5kW: منزل متوسط (حتى 4000 واط)'
+                        ],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 02 - جهد البطارية منخفض', solution: 'شحن البطارية.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Axpert VM III',
+                        capacity: '5kW',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 500V', mppt: 'MPPT مزدوج', acOutput: '230VAC', battery: '48V', efficiency: '95%' },
+                        architecture: 'الجيل الثالث مع MPPT مزدوج وكفاءة أعلى، وشاشة تعمل باللمس.',
+                        loadSizes: ['5kW: منزل متوسط مع مكيف (حتى 4000 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 05 - جهد الخرج مرتفع', solution: 'فحص دائرة الخرج.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Axpert VM IV',
+                        capacity: '5kW - 6kW',
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+                        specs: { pvVoltage: 'DC 120V - 500V', mppt: 'MPPT مزدوج', acOutput: '230VAC', battery: '48V', efficiency: '95%' },
+                        architecture: 'الجيل الرابع بقدرات أعلى قليلاً، مناسب للمنازل الكبيرة.',
+                        loadSizes: ['5-6kW: منزل كبير (حتى 4800 واط)'],
+                        commonErrors: [
+                            {
+                                category: 'أعطال شائعة',
+                                errors: [
+                                    { description: 'Warning 11 - حمل زائد', solution: 'تقليل الأحمال.' },
+                                    { description: 'Warning 12 - ارتفاع درجة الحرارة', solution: 'تنظيف المراوح.' },
+                                    { description: 'Fault 08 - حمل زائد حرج', solution: 'فصل الأحمال الزائدة.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const boardsData = [
+            {
+                id: 'main',
+                name: 'اللوحات الرئيسية (Main Boards)',
+                icon: 'fa-server',
+                description: 'تشمل لوحة التحكم ولوحة القدرة المسؤولة عن إدارة الجهاز وتحويل الطاقة.',
+                components: [
+                    { name: 'لوحة التحكم الرئيسية (Control Board)', partNo: 'CTRL-01', function: 'معالجة البيانات وإدارة الشاشة والتحكم في العاكس.', substitute: 'لوحة تحكم متوافقة مع نفس الموديل / إصدارات أحدث', image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=200&q=80' },
+                    { name: 'لوحة القدرة (Power Board)', partNo: 'PWR-01', function: 'تحويل التيار المستمر إلى متناوب وتكبير القدرة.', substitute: 'لوحة قدرة أصلية أو مكافئة بمواصفات مطابقة', image: 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=200&q=80' },
+                    { name: 'لوحة الترابط الرئيسية (Main Bus Board)', partNo: 'BUS-01', function: 'توصيل اللوحات الفرعية وتوزيع الطاقة.', substitute: 'حسب الموديل، غالباً غير متوفرة كبديل مستقل', image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=200&q=80' }
+                ]
+            },
+            {
+                id: 'solar',
+                name: 'اللوحات الخاصة بالألواح الشمسية (MPPT Solar Boards)',
+                icon: 'fa-solar-panel',
+                description: 'لوحات تتبع نقطة القدرة القصوى (MPPT) لشحن البطاريات من الألواح الشمسية.',
+                components: [
+                    { name: 'لوحة MPPT رئيسية 60A', partNo: 'MPPT-60A', function: 'تحويل جهد الألواح إلى جهد شحن البطاريات مع تتبع أقصى قدرة.', substitute: 'MPPT-80A / MPPT-100A', image: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=200&q=80' },
+                    { name: 'لوحة MPPT مزدوجة 120A', partNo: 'MPPT-120A-DUAL', function: 'لوحة شحن مزدوجة المسار بقدرة 120 أمبير.', substitute: 'لوحة أصلية أو متوافقة من نفس الفئة', image: 'https://images.unsplash.com/photo-1616757166543-7f3c8635cef4?w=200&q=80' },
+                    { name: 'متحكم شحن MPPT صغير', partNo: 'MPPT-CTRL-01', function: 'وحدة تحكم منطقية لشحن الألواح مع حماية من الجهد الزائد.', substitute: 'MPPT-CTRL-02 (إصدار أحدث)', image: 'https://images.unsplash.com/photo-1609415064875-9d1c4d35d05f?w=200&q=80' }
+                ]
+            },
+            {
+                id: 'cpu',
+                name: 'كروت المعالجات الأساسية للوحات الرئيسية (Processor Cards)',
+                icon: 'fa-microchip',
+                description: 'بطاقات المعالجة والتحكم الرقمي المثبتة على اللوحات الرئيسية.',
+                components: [
+                    { name: 'كرت معالج DSP (TMS320F28335)', partNo: 'DSP-TMS320F28335', function: 'المعالج الرقمي الرئيسي المسؤول عن حسابات PWM والتحكم.', substitute: 'TMS320F28335PGF (مبرمج) / STM32F407VGT6', image: 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=200&q=80' },
+                    { name: 'كرت تحكم رئيسي (Control Card)', partNo: 'CTRL-CARD-01', function: 'بطاقة تحكم تحوي المعالج والذاكرة وواجهات الاتصال.', substitute: 'كرت تحكم متوافق مع نفس الطراز', image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=200&q=80' },
+                    { name: 'ذاكرة فلاش ورام (EEPROM)', partNo: 'AT24C02 / W25Q64', function: 'تخزين الإعدادات وسجلات الأخطاء.', substitute: 'W25Q64JVSSIQ / AT24C02C-SSHM-T', image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=200&q=80' }
+                ]
+            },
+            {
+                id: 'accessories',
+                name: 'إكسسوارات أخرى (Other Accessories)',
+                icon: 'fa-toolbox',
+                description: 'قطع وإكسسوارات مساندة لأجهزة الإنفرتر.',
+                components: [
+                    { name: 'مروحة تبريد 12V', partNo: 'FAN-12V-0.5A', function: 'تبريد المشتتات والمكونات الداخلية.', substitute: 'مروحة بمواصفات مماثلة (12V، 0.5A، أبعاد متطابقة)', image: 'https://images.unsplash.com/photo-1587613880111-6fc7c9c7d4f4?w=200&q=80' },
+                    { name: 'شاشة عرض LCD', partNo: 'LCD-3.5IN', function: 'عرض الحالة والقوائم.', substitute: 'شاشة متوافقة مع نفس الواجهة', image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=200&q=80' },
+                    { name: 'مستشعر درجة حرارة NTC', partNo: 'TEMP-SENSOR-NTC', function: 'قياس درجة حرارة المشتتات للتحكم في التبريد.', substitute: 'NTC 10KΩ مع نفس المعامل', image: 'https://images.unsplash.com/photo-1616757166543-7f3c8635cef4?w=200&q=80' },
+                    { name: 'مكثف رئيسي 470µF/450V', partNo: 'CAP-470uF-450V', function: 'تنعيم تموجات التيار المستمر (DC Bus).', substitute: 'NCC LXV series / Rubycon BXW', image: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=200&q=80' },
+                    { name: 'ترانزستورات القدرة IGBT', partNo: 'IGBT-IRG4PC50UD', function: 'تحويل وتكبير القدرة العالية للـ AC.', substitute: 'IKW40N120T2 / IXGH48N60B3D1', image: 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=200&q=80' },
+                    { name: 'موسفت قدرة N-Channel', partNo: 'IRFB3205', function: 'تحويل التيار في دوائر DC-DC والعواكس.', substitute: 'IRFB4110 / IRFP4468 / IRLB3034', image: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=200&q=80' }
+                ]
+            }
+        ];
+
+        const errorCodesDB = {
+            'huawei': [
+                { code: 'Alarm 2001', title: 'High DC Voltage', description: 'جهد الألواح المرتفع يتجاوز الحد الأقصى الآمن.', action: 'إعادة توزيع سلاسل الألواح (Strings) لتقليل جهد الفتح Voc.', x: '35%', y: '25%' },
+                { code: 'Alarm 2032', title: 'Inverter Internal Over-temperature', description: 'ارتفاع حرارة المشتت الحراري الداخلي.', action: 'فحص مروحة التبريد والتأكد من خلو فتحات التهوية من الأتربة.', x: '45%', y: '50%' }
+            ],
+            'sungrow': [
+                { code: 'Fault 01', title: 'Grid Overvoltage', description: 'جهد الشبكة العامة أعلى من المسموح.', action: 'فحص إعدادات الحماية ومعايرة الشبكة.', x: '30%', y: '30%' }
+            ],
+            'deye': [
+                { code: 'F13', title: 'Working mode change error', description: 'خطأ في تبديل وضع العمل أو تزامن الشبكة.', action: 'إعادة تشغيل الجهاز والتأكد من توافق إعدادات البطارية.', x: '50%', y: '40%' }
+            ],
+            'sma': [
+                { code: 'Event 3501', title: 'Grid Disconnection', description: 'فقدان اتصال الشبكة العمومية.', action: 'فحص القواطع العمومية وكابلات التغذية.', x: '40%', y: '35%' }
+            ],
+            'infinisolar': [
+                { code: 'Warning 01', title: 'Line voltage high loss', description: 'جهد الشبكة مرتفع جداً (Grid voltage is too high).', action: 'فحص جهد الشبكة العامة والتاكد من عدم وجود ارتفاع مفاجئ.', x: '30%', y: '25%' },
+                { code: 'Warning 02', title: 'Line voltage low loss', description: 'جهد الشبكة منخفض جداً (Grid voltage is too low).', action: 'فحص جهد الدخل للشبكة أو الاعتماد على المولد/البطارية.', x: '35%', y: '25%' },
+                { code: 'Warning 03', title: 'Line frequency high loss', description: 'تردد الشبكة مرتفع جداً (Grid frequency is too high).', action: 'التحقق من مصدر توليد الكهرباء أو الشبكة العامة.', x: '40%', y: '25%' },
+                { code: 'Warning 04', title: 'Line frequency low loss', description: 'تردد الشبكة منخفض جداً (Grid frequency is too low).', action: 'فحص استقرار تردد الشبكة أو المولد.', x: '45%', y: '25%' },
+                { code: 'Warning 05', title: 'Line voltage loss for long time', description: 'جهد الشبكة أعلى من 253 فولت لفترة طويلة (Grid voltage > 253V).', action: 'فحص موصلات الدخل وقواطع الحماية وضبط حماية الجهد.', x: '50%', y: '25%' },
+                { code: 'Warning 06', title: 'Ground Loss', description: 'لم يتم اكتشاف سلك التأريض (Ground wire is not detected).', action: 'فحص كابل التأريض الأرضي وتوصيلاته بالجهاز.', x: '55%', y: '35%' },
+                { code: 'Warning 07', title: 'Island detect', description: 'تم اكتشاف تشغيل جزئي/استقلالي غير مصرح (Island operation detected).', action: 'التحقق من فصل الشبكة العامة بشكل صحيح عند انقطاعها.', x: '60%', y: '35%' },
+                { code: 'Warning 08', title: 'Line waveform loss', description: 'موجة الشبكة غير مناسبة للعاكس (Waveform is not suitable for inverter).', action: 'فحص جودة الموجة الجيبية القادمة من المولد أو الشبكة.', x: '65%', y: '35%' },
+                { code: 'Warning 09', title: 'Line current high loss', description: 'تيار الخرج من العاكس مرتفع جداً (Output current is too high).', action: 'فحص الأحمال الموصولة وتقليل التيار الزائد، والتأكد من عدم وجود قصر في الدائرة.', x: '70%', y: '35%' },
+                { code: 'Warning 10', title: 'EPO detected', description: 'مفتاح الإيقاف الطارئ مفتوح (EPO is open).', action: 'فحص دائرة مفتاح الإيقاف الطارئ (Emergency Power Off) وإغلاقها.', x: '30%', y: '60%' },
+                { code: 'Warning 11', title: 'Overload', description: 'الحمل يتجاوز القيمة الاسمية للجهاز (Load exceeds rating value).', action: 'فصل بعض الأحمال غير الضرورية لتقليل استهلاك القدرة.', x: '35%', y: '60%' },
+                { code: 'Warning 12', title: 'Over temperature', description: 'درجة الحرارة الداخلية مرتفعة جداً (The temperature is too high inside).', action: 'تنظيف الفلاتر والمراوح وفحص التهوية المحيطة بجهاز العاكس.', x: '40%', y: '60%' },
+                { code: 'Warning 13', title: 'Battery voltage low', description: 'البطارية تفرغ حتى نقطة الإنذار المنخفض (Discharges to low alarm point).', action: 'إعادة شحن البطاريات أو تقليل الأحمال الموصولة.', x: '45%', y: '60%' },
+                { code: 'Warning 14', title: 'Battery under-voltage when grid is loss', description: 'انخفاض جهد البطارية لنقطة الإيقاف عند انقطاع الشبكة.', action: 'إيقف الجهاز مؤقتاً لحماية البطاريات من التفريغ العميق.', x: '50%', y: '70%' },
+                { code: 'Warning 15', title: 'Battery open', description: 'البطارية غير موصولة أو جهدها منخفض جداً (Unconnected or too low).', action: 'فحص كابلات وتوصيلات وبطاريات النظام وقواطعها.', x: '55%', y: '70%' },
+                { code: 'Warning 16', title: 'Battery under-voltage when grid is OK', description: 'البطارية تتوقف عن التفريغ لأن الشبكة متوفرة وسليمة.', action: 'ترك الجهاز ليشحن البطاريات تلقائياً من الشبكة العامة.', x: '60%', y: '70%' },
+                { code: 'Warning 17', title: 'Solar over voltage', description: 'جهد الألواح الشمسية مرتفع جداً (PV voltage is too high).', action: 'إعادة ترتيب توزيع الألواح على التوالي لتخفيض جهد الفتح (Voc).', x: '65%', y: '70%' },
+                { code: 'Warning 18', title: 'Inverter cuts off mains output in battery mode', description: 'سيفصل العاكس خرج الطاقة ويبقي الطاقة على موصل EMS بسبب انخفاض البطارية.', action: 'شحن البطاريات فوراً أو تقليل الأحمال في وضع البطارية.', x: '70%', y: '70%' },
+                { code: 'Fault 01', title: 'Communication failure', description: 'فشل الاتصال بين لوحة التحكم ولوحة الاتصالات.', action: 'فحص الكابلات والوصلات بين اللوحات، وإعادة تشغيل الجهاز.', x: '25%', y: '70%' },
+                { code: 'Fault 02', title: 'Battery voltage is too low', description: 'جهد البطارية منخفض جداً عن الحد الأدنى للتشغيل.', action: 'شحن البطاريات فوراً أو فحص بنك البطاريات.', x: '35%', y: '70%' },
+                { code: 'Fault 03', title: 'Battery voltage is too high', description: 'جهد البطارية أعلى من الحد الأقصى المسموح.', action: 'فحص إعدادات الشحن وجهد الشحن العائم.', x: '45%', y: '70%' },
+                { code: 'Fault 04', title: 'PV voltage is too high', description: 'جهد الألواح الشمسية مرتفع جداً (PV voltage is too high).', action: 'إعادة توزيع سلاسل الألواح لتقليل جهد الفتح Voc.', x: '55%', y: '70%' },
+                { code: 'Fault 05', title: 'Output voltage is too high', description: 'جهد الخرج من العاكس أعلى من الحد المسموح.', action: 'فحص إعدادات جهد الخرج والتأكد من عدم وجود مشكلة في الشبكة.', x: '65%', y: '70%' },
+                { code: 'Fault 06', title: 'Output voltage is too low', description: 'جهد الخرج من العاكس أقل من الحد المطلوب.', action: 'فحص الحمل وإعدادات الخرج والتأكد من سلامة التوصيلات.', x: '70%', y: '70%' },
+                { code: 'Fault 07', title: 'Over temperature', description: 'ارتفاع درجة الحرارة الداخلية بشكل حرج.', action: 'تنظيف المراوح والمشتتات وتحسين التهوية.', x: '40%', y: '85%' },
+                { code: 'Fault 08', title: 'Over load', description: 'تجاوز الحمل للقدرة القصوى للعاكس.', action: 'فصل الأحمال الزائدة فوراً.', x: '50%', y: '85%' }
+            ],
+            'mks': [
+                { code: 'Warning 11', title: 'Overload', description: 'الحمل يتجاوز القيمة الاسمية المسموحة.', action: 'فصل الأحمال الزائدة.', x: '35%', y: '60%' },
+                { code: 'Warning 12', title: 'Over temperature', description: 'ارتفاع الحرارة الداخلية للوحدة.', action: 'فحص المراوح وتنظيف المشتت.', x: '40%', y: '60%' }
+            ],
+            'vm': [
+                { code: 'Fault 03', title: 'Battery voltage is too high', description: 'جهد البطارية أعلى من الحد الآمن.', action: 'فحص إعدادات الشحن وجهد بنك البطاريات.', x: '50%', y: '50%' }
+            ]
+        };
+
+        // ========== الدوال ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            renderInverterCategories();
+            renderBoardsList();
+            populateDiagnosticDropdowns();
+            initThemeState();
+        });
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function initThemeState() {
+            if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function switchTab(targetId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${targetId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                btn.classList.add('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-800');
+            });
+            const activeBtn = document.querySelector(`[data-target="tab-${targetId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-800');
+                activeBtn.classList.add('bg-primary', 'text-white', 'shadow-md');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderInverterCategories() {
+            const grid = document.getElementById('invertersCategoriesGrid');
+            grid.innerHTML = '';
+            invertersData.forEach(inv => {
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-dark_card rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700 flex flex-col group hover:-translate-y-1 transition-all duration-300 cursor-pointer';
+                card.onclick = () => showInverterModels(inv.id);
+                card.innerHTML = `
+                    <div class="relative h-52 overflow-hidden bg-gray-900">
+                        <img src="${inv.image}" alt="${inv.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">${inv.range}</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">${inv.name}</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">${inv.description}</p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-primary font-bold text-sm">
+                            <span>استعراض الأجيال والموديلات</span>
+                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        let currentActiveInverter = null;
+
+        function showInverterModels(invId) {
+            currentActiveInverter = invertersData.find(i => i.id === invId);
+            if (!currentActiveInverter) return;
+
+            document.getElementById('invertersMainView').classList.add('hidden');
+            document.getElementById('invertersModelsView').classList.remove('hidden');
+            document.getElementById('modelsViewTitle').innerText = `موديلات وأجيال عائلة: ${currentActiveInverter.name}`;
+
+            const grid = document.getElementById('invertersModelsGrid');
+            grid.innerHTML = '';
+
+            if (invId === 'huawei' && currentActiveInverter.wallpapers) {
+                const wallpaperSection = document.createElement('div');
+                wallpaperSection.className = 'col-span-full bg-white dark:bg-dark_card p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 mb-6 space-y-4';
+                wallpaperSection.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-image text-primary"></i> معرض خلفيات وصور عواكس هواوي
+                            </h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">خلفيات عالية الدقة لأنظمة هواوي الشمسية.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        ${currentActiveInverter.wallpapers.map((wp, i) => `
+                            <div class="relative h-36 rounded-xl overflow-hidden group cursor-pointer border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all" onclick="openWallpaperModal('${wp}')">
+                                <img src="${wp}" alt="Huawei Wallpaper ${i+1}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-end p-2">
+                                    <span class="text-white text-[10px] bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm"><i class="fa-solid fa-expand mr-1"></i> عرض</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                grid.appendChild(wallpaperSection);
+            }
+
+            currentActiveInverter.models.forEach((model, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-dark_card rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700 flex flex-col group hover:-translate-y-1 transition-all duration-300 cursor-pointer';
+                card.onclick = () => showInverterDetails(idx);
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden bg-gray-900">
+                        <img src="${model.image}" alt="${model.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">${model.capacity}</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                        <div>
+                            <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">${model.name}</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">${model.architecture}</p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-secondary font-bold text-sm">
+                            <span>عرض المواصفات</span>
+                            <i class="fa-solid fa-circle-chevron-left"></i>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function backToInverterCategories() {
+            document.getElementById('invertersModelsView').classList.add('hidden');
+            document.getElementById('invertersMainView').classList.remove('hidden');
+        }
+
+        function showInverterDetails(modelIdx) {
+            const model = currentActiveInverter.models[modelIdx];
+            document.getElementById('invertersModelsView').classList.add('hidden');
+            document.getElementById('inverterDetailView').classList.remove('hidden');
+
+            const container = document.getElementById('inverterDetailContent');
+            container.innerHTML = `
+                <div class="bg-white dark:bg-dark_card p-8 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-8">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-full md:w-1/3 h-64 rounded-2xl overflow-hidden shadow-md bg-gray-900 cursor-pointer group relative" onclick="openWallpaperModal('${model.image}')">
+                            <img src="${model.image}" alt="${model.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="bg-black/70 text-white text-xs px-3 py-1.5 rounded-full"><i class="fa-solid fa-expand ml-1"></i> تكبير</span>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-2/3 space-y-4">
+                            <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/20">${model.capacity}</span>
+                            <h3 class="text-3xl font-black text-gray-900 dark:text-white">${model.name}</h3>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">${model.architecture}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-gray-200 dark:border-gray-700">
+                        <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">جهد الألواح</span>
+                            <strong class="text-gray-900 dark:text-white text-sm">${model.specs.pvVoltage}</strong>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">MPPT</span>
+                            <strong class="text-gray-900 dark:text-white text-sm">${model.specs.mppt}</strong>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">خرج AC</span>
+                            <strong class="text-gray-900 dark:text-white text-sm">${model.specs.acOutput}</strong>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">الكفاءة</span>
+                            <strong class="text-green-600 dark:text-green-400 text-sm">${model.specs.efficiency}</strong>
+                        </div>
+                    </div>
+
+                    ${model.maxPVPower || model.mpptRange || model.maxVoc || model.parallel ? `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                        ${model.maxPVPower ? `<div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">أقصى قدرة ألواح (Max PV Power)</span>
+                            <strong class="text-gray-900 dark:text-white text-sm">${model.maxPVPower}</strong>
+                        </div>` : ''}
+                        ${model.mpptRange ? `<div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">نطاق جهد MPPT</span>
+                            <strong class="text-gray-900 dark:text-white text-sm">${model.mpptRange}</strong>
+                        </div>` : ''}
+                        ${model.maxVoc ? `<div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">أقصى جهد ألواح (Max Voc)</span>
+                            <strong class="text-gray-900 dark:text-white text-sm">${model.maxVoc}</strong>
+                        </div>` : ''}
+                        ${model.parallel ? `<div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+                            <span class="text-xs text-gray-500 block mb-1">الربط التوازي</span>
+                            <strong class="text-gray-900 dark:text-white text-sm">${model.parallel}</strong>
+                        </div>` : ''}
+                    </div>` : ''}
+                </div>
+            `;
+
+            if (model.loadSizes && model.loadSizes.length > 0) {
+                const loadSection = document.createElement('div');
+                loadSection.className = 'bg-white dark:bg-dark_card p-8 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-4';
+                loadSection.innerHTML = `
+                    <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-4">
+                        <i class="fa-solid fa-plug-circle-bolt text-green-500 ml-2"></i> الأحمال المناسبة
+                    </h3>
+                    <ul class="space-y-2">
+                        ${model.loadSizes.map(ls => `<li class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300"><i class="fa-solid fa-check text-primary mt-1"></i> <span>${ls}</span></li>`).join('')}
+                    </ul>
+                `;
+                container.appendChild(loadSection);
+            }
+
+            const commonErrors = model.commonErrors;
+            if (commonErrors && commonErrors.length > 0) {
+                const commonErrorsSection = document.createElement('div');
+                commonErrorsSection.className = 'bg-white dark:bg-dark_card p-8 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-6';
+                commonErrorsSection.innerHTML = `
+                    <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-4">
+                        <i class="fa-solid fa-triangle-exclamation text-red-500 ml-2"></i> جدول الأخطاء الشائعة والحلول
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-600">الفئة</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-600">الخطأ</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-600">الحل المقترح</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${commonErrors.map((cat, index) => `
+                                    <tr class="${index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-gray-50 dark:bg-gray-900/50'} hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                        <td class="px-6 py-4 align-top text-sm font-bold text-primary whitespace-nowrap border-b border-gray-200 dark:border-gray-700">
+                                            <i class="fa-solid fa-folder-open ml-1"></i> ${cat.category}
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
+                                            <ul class="space-y-1.5">
+                                                ${cat.errors.map(err => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-exclamation text-red-500 mt-1 text-xs"></i> <span>${err.description}</span></li>`).join('')}
+                                            </ul>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
+                                            <ul class="space-y-1.5">
+                                                ${cat.errors.map(err => `<li class="flex items-start gap-2"><i class="fa-solid fa-wrench text-green-500 mt-1 text-xs"></i> <span>${err.solution}</span></li>`).join('')}
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                container.appendChild(commonErrorsSection);
+            }
+        }
+
+        function openWallpaperModal(imgSrc) {
+            let modal = document.getElementById('wallpaperModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'wallpaperModal';
+                modal.className = 'fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-fade';
+                document.body.appendChild(modal);
+            }
+            modal.innerHTML = `
+                <div class="relative max-w-5xl w-full bg-dark_card rounded-2xl overflow-hidden shadow-2xl border border-gray-700 flex flex-col">
+                    <div class="flex items-center justify-between p-4 bg-gray-900 border-b border-gray-800">
+                        <span class="text-white font-bold text-sm"><i class="fa-solid fa-image text-primary ml-2"></i> معاينة</span>
+                        <button onclick="document.getElementById('wallpaperModal').remove()" class="text-gray-400 hover:text-white p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 flex items-center justify-center bg-black/50 max-h-[75vh]">
+                        <img src="${imgSrc}" alt="Preview" class="max-h-[70vh] object-contain rounded-lg shadow-lg">
+                    </div>
+                    <div class="p-4 bg-gray-900 border-t border-gray-800 flex justify-end gap-3">
+                        <a href="${imgSrc}" target="_blank" class="px-4 py-2 bg-primary hover:bg-primary/90 text-white font-bold text-xs rounded-xl shadow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-download"></i> فتح الصورة
+                        </a>
+                        <button onclick="document.getElementById('wallpaperModal').remove()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold text-xs rounded-xl transition-all">
+                            إغلاق
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function backToModelsView() {
+            document.getElementById('inverterDetailView').classList.add('hidden');
+            document.getElementById('invertersModelsView').classList.remove('hidden');
+        }
+
+        function renderBoardsList() {
+            const listContainer = document.getElementById('boardsListContainer');
+            listContainer.innerHTML = '';
+            boardsData.forEach((board, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-right p-4 rounded-2xl border transition-all flex items-center gap-3 ${idx === 0 ? 'bg-primary text-white border-primary shadow-lg' : 'bg-white dark:bg-dark_card text-gray-800 dark:text-gray-200 border-gray-200 dark:border-gray-700 hover:border-primary'}`;
+                btn.onclick = () => selectBoard(idx, btn);
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl ${idx === 0 ? 'bg-white/20 text-white' : 'bg-primary/10 text-primary'} flex items-center justify-center text-lg">
+                        <i class="fa-solid ${board.icon}"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">${board.name}</h4>
+                    </div>
+                `;
+                listContainer.appendChild(btn);
+            });
+            selectBoard(0, listContainer.children[0]);
+        }
+
+        function selectBoard(idx, btnElement) {
+            document.querySelectorAll('#boardsListContainer button').forEach(b => {
+                b.className = 'w-full text-right p-4 rounded-2xl border bg-white dark:bg-dark_card text-gray-800 dark:text-gray-200 border-gray-200 dark:border-gray-700 hover:border-primary transition-all flex items-center gap-3';
+                b.querySelector('div').className = 'w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-lg';
+            });
+            if (btnElement) {
+                btnElement.className = 'w-full text-right p-4 rounded-2xl border bg-primary text-white border-primary shadow-lg transition-all flex items-center gap-3';
+                btnElement.querySelector('div').className = 'w-10 h-10 rounded-xl bg-white/20 text-white flex items-center justify-center text-lg';
+            }
+
+            const board = boardsData[idx];
+            const content = document.getElementById('boardDetailsContent');
+            content.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <span class="text-xs font-bold text-primary mb-1 block">تفاصيل اللوحة</span>
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">${board.name}</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">${board.description}</p>
+                    </div>
+
+                    <div class="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                        <h4 class="font-bold text-gray-900 dark:text-white text-base">القطع والبدائل:</h4>
+                        <div class="space-y-3">
+                            ${board.components.map(comp => `
+                                <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800 space-y-2">
+                                    <div class="flex items-center gap-3">
+                                        <img src="${comp.image}" alt="${comp.name}" class="w-16 h-16 object-cover rounded-lg border border-gray-300 dark:border-gray-700">
+                                        <div class="flex-1">
+                                            <strong class="text-gray-900 dark:text-white text-sm">${comp.name}</strong>
+                                            <span class="block text-xs text-primary font-mono mt-1">${comp.partNo}</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400"><i class="fa-solid fa-circle-dot text-primary mr-1 ml-1"></i> الوظيفة: ${comp.function}</p>
+                                    <p class="text-xs text-green-600 dark:text-green-400 font-semibold"><i class="fa-solid fa-check text-green-500 mr-1 ml-1"></i> البديل: ${comp.substitute}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function populateDiagnosticDropdowns() {
+            const deviceSelect = document.getElementById('diagDeviceSelect');
+            deviceSelect.innerHTML = '<option value="">-- اختر عائلة الجهاز --</option>';
+            Object.keys(errorCodesDB).forEach(key => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.innerText = invertersData.find(i => i.id === key)?.name || key.toUpperCase();
+                deviceSelect.appendChild(opt);
+            });
+        }
+
+        function onDiagnosticDeviceChange() {
+            const deviceKey = document.getElementById('diagDeviceSelect').value;
+            const errorSelect = document.getElementById('diagErrorSelect');
+            errorSelect.innerHTML = '<option value="">-- اختر كود التحذير --</option>';
+
+            const device = invertersData.find(inv => inv.id === deviceKey);
+            if (device && device.image) {
+                document.getElementById('boardDiagramImage').src = device.image;
+                document.getElementById('boardDiagramImage').alt = `صورة ${device.name}`;
+            } else {
+                document.getElementById('boardDiagramImage').src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80';
+                document.getElementById('boardDiagramImage').alt = 'PCB Diagram';
+            }
+
+            if (!deviceKey || !errorCodesDB[deviceKey]) {
+                resetDiagnosticDisplay();
+                return;
+            }
+
+            errorCodesDB[deviceKey].forEach(err => {
+                const opt = document.createElement('option');
+                opt.value = err.code;
+                opt.innerText = `${err.code}: ${err.title}`;
+                errorSelect.appendChild(opt);
+            });
+            resetDiagnosticDisplay();
+        }
+
+        function resetDiagnosticDisplay() {
+            document.getElementById('pinpointMarker').classList.add('hidden');
+            document.getElementById('boardMessageOverlay').classList.remove('hidden');
+            document.getElementById('diagResultBox').classList.add('hidden');
+        }
+
+        function runDiagnostics() {
+            const deviceKey = document.getElementById('diagDeviceSelect').value;
+            const errorCode = document.getElementById('diagErrorSelect').value;
+
+            if (!deviceKey || !errorCode) {
+                alert('يرجى اختيار عائلة الجهاز وكود التحذير أولاً.');
+                return;
+            }
+
+            const errObj = errorCodesDB[deviceKey].find(e => e.code === errorCode);
+            if (!errObj) return;
+
+            const device = invertersData.find(inv => inv.id === deviceKey);
+            if (device && device.image) {
+                document.getElementById('boardDiagramImage').src = device.image;
+                document.getElementById('boardDiagramImage').alt = `صورة ${device.name}`;
+            }
+
+            const resultBox = document.getElementById('diagResultBox');
+            const resultContent = document.getElementById('diagResultContent');
+            resultBox.classList.remove('hidden');
+
+            resultContent.innerHTML = `
+                <p><strong>كود:</strong> <span class="text-red-500 font-bold">${errObj.code}</span> - ${errObj.title}</p>
+                <p><strong>الوصف:</strong> ${errObj.description}</p>
+                <p><strong>الإجراء:</strong> <span class="text-green-600 dark:text-green-400 font-semibold">${errObj.action}</span></p>
+            `;
+
+            const marker = document.getElementById('pinpointMarker');
+            const overlay = document.getElementById('boardMessageOverlay');
+            marker.style.left = errObj.x;
+            marker.style.top = errObj.y;
+            marker.classList.remove('hidden');
+            overlay.classList.add('hidden');
+        }
+
+        // ========== دالة البحث عن القطع ==========
+        function searchComponent() {
+            const query = document.getElementById('componentSearchInput').value.trim().toLowerCase();
+            const resultDiv = document.getElementById('componentSearchResult');
+            
+            if (!query) {
+                resultDiv.innerHTML = '<p class="text-gray-500 dark:text-gray-400">يرجى إدخال رقم قطعة للبحث.</p>';
+                return;
+            }
+
+            let results = [];
+            boardsData.forEach(board => {
+                board.components.forEach(comp => {
+                    if (comp.partNo.toLowerCase().includes(query)) {
+                        results.push({ board: board.name, ...comp });
+                    }
+                });
+            });
+
+            if (results.length === 0) {
+                resultDiv.innerHTML = '<p class="text-red-500 font-semibold">لا توجد نتائج مطابقة لرقم القطعة المدخل.</p>';
+                return;
+            }
+
+            resultDiv.innerHTML = results.map((item) => `
+                <div class="bg-gray-50 dark:bg-gray-900/50 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded-xl border border-gray-300 dark:border-gray-700">
+                        <div>
+                            <h4 class="text-lg font-bold text-gray-900 dark:text-white">${item.name}</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">اللوحة: ${item.board}</p>
+                            <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/20 inline-block mt-1">${item.partNo}</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-xs text-gray-500 block mb-1">الوظيفة</span>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">${item.function}</p>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 block mb-1">البدائل المعتمدة</span>
+                            <ul class="space-y-1 text-sm text-green-600 dark:text-green-400">
+                                ${item.substitute.split('/').map(s => `<li><i class="fa-solid fa-check ml-1"></i>${s.trim()}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('componentSearchInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                searchComponent();
+            }
+        });
+    </script>
+</body>
+</html>
